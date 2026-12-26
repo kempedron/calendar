@@ -7,7 +7,9 @@
 - **Умная лента реальных новостей**: серверный прокси `/api/news` для **GNews.io** (с автоматическим переключением до 3 ключей) и **NewsData.io**, прозрачный скоринг по профилю/интересам, адаптация по отметкам «Интересно» / «Не интересно», сдвиг позиций (`↑/↓`), адаптация самого поискового запроса и сброс параметров адаптации.
 - **Сохранение состояния**: все действия пользователя сохраняются в `localStorage` браузера и восстанавливаются после перезагрузки.
 
-**Демо на Vercel:** [https://calendartask-nine.vercel.app](https://calendartask-nine.vercel.app)
+- **Демо на Vercel:** [https://calendartask-nine.vercel.app](https://calendartask-nine.vercel.app)
+- **История разработки (краткая сводка чата с ИИ):** [chat_for_submission.md](chat_for_submission.md)
+- **Исходное ТЗ:** [task.md](task.md)
 
 ---
 
@@ -121,7 +123,7 @@ npx vercel deploy --prod
 
 ## 3. Модель данных и хранение
 
-Все пользовательские данные хранятся в браузере в `localStorage` под ключом `personal_calendar_hub_state_v1` ([storage.ts](file:///home/kepr/calendar_task/src/lib/storage.ts), типы в [index.ts](file:///home/kepr/calendar_task/src/types/index.ts)):
+Все пользовательские данные хранятся в браузере в `localStorage` под ключом `personal_calendar_hub_state_v1` ([src/lib/storage.ts](src/lib/storage.ts), типы в [src/types/index.ts](src/types/index.ts)):
 
 ```ts
 interface PersistedAppState {
@@ -198,7 +200,7 @@ interface PersistedAppState {
 
 ## 5. Внешние сервисы
 
-Серверный маршрут [src/app/api/news/route.ts](file:///home/kepr/calendar_task/src/app/api/news/route.ts) проксирует запросы к реальным новостным API (обход CORS, скрытие ключей от клиента, кэширование на 15 минут, `Cache-Control: no-store`, таймаут `8.5 с`):
+Серверный маршрут [src/app/api/news/route.ts](src/app/api/news/route.ts) проксирует запросы к реальным новостным API (обход CORS, скрытие ключей от клиента, кэширование на 15 минут, `Cache-Control: no-store`, таймаут `8.5 с`):
 
 | Провайдер | Эндпоинт | Переменные окружения | Особенности |
 | :--- | :--- | :--- | :--- |
