@@ -9,7 +9,6 @@
 
 - **Демо на Vercel:** [https://calendartask-nine.vercel.app](https://calendartask-nine.vercel.app)
 - **История разработки (краткая сводка чата с ИИ):** [chat_for_submission.md](chat_for_submission.md)
-- **Исходное ТЗ:** [task.md](task.md)
 
 ---
 
